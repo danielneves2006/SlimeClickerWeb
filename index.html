@@ -15,7 +15,8 @@
         <div class="status-row">
           <span id="unity-status" class="pill pill-warn">Carregando WebGL...</span>
           <span id="balance-source-pill" class="pill pill-muted">Carregando balance.json...</span>
-          <span id="dirty-pill" class="pill pill-accent hidden">Alterações não salvas online</span>
+          <span id="dirty-pill" class="pill pill-accent hidden">Rascunho local (não publicado online)</span>
+          <button id="btn-discard-draft" class="btn-mini hidden" title="Descartar rascunho local e recarregar o balance.json publicado online">Descartar rascunho</button>
         </div>
       </div>
     </div>
@@ -332,9 +333,17 @@
           </label>
         </div>
         <label class="field">
-          <span>Personal Access Token (Fine-Grained: Contents Read &amp; Write)</span>
+          <span>Personal Access Token (obrigatório para publicar no GitHub)</span>
           <input type="password" id="gh-token" placeholder="github_pat_..." autocomplete="off" />
         </label>
+        <div id="gh-modal-error" class="pill pill-danger hidden" style="border-radius:8px; padding:8px 10px; font-size:12px;"></div>
+        <div class="hint small" style="background:#192233; border:1px solid #27344d; border-radius:8px; padding:10px; line-height:1.5;">
+          <strong>Como gerar o Token (1 vez só, leva 30s):</strong><br/>
+          1. Abra <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener" style="color:#38bdf8;">github.com/settings/personal-access-tokens/new</a><br/>
+          2. Em <strong>Repository access</strong>, marque <em>Only select repositories</em> → selecione <strong>SlimeClickerWeb</strong>.<br/>
+          3. Em <strong>Permissions → Repository permissions → Contents</strong>, mude para <strong>Read and write</strong>.<br/>
+          4. Clique em <strong>Generate token</strong>, copie o código (<code>github_pat_...</code>) e cole acima.
+        </div>
         <p class="hint small">
           O token fica salvo apenas no navegador deste computador (<code>localStorage</code>) e nunca é enviado para nenhum servidor além da API oficial do GitHub.
         </p>

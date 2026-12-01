@@ -6,6 +6,9 @@
   // =========================================================================
   const BRIDGE_OBJECT = "WebBalanceBridge";
   const GH_STORAGE_KEY = "clickergochi_gd_github_cfg_v1";
+  const DRAFT_STORAGE_KEY = "clickergochi_gd_draft_v1";
+  const RECENT_PUBLISH_KEY = "clickergochi_gd_recent_publish_v1";
+  const RECENT_PUBLISH_TTL_MS = 3 * 60 * 1000; // 3 min (cobre delay de deploy do GitHub Pages)
 
   let unityInstance = null;
   let unityReady = false;
@@ -13,6 +16,7 @@
   let defaultsConfig = null;  // GameBalanceConfig padrão vindo do Unity / balance.json inicial
   let lastTelemetry = null;
   let dirtyOnline = false;
+  let pendingPublishAfterConfig = false;
   let applyTimer = null;
 
   let selectedRoomKind = 0;
@@ -115,9 +119,60 @@
     }, 3400);
   }
 
+  function saveLocalDraft() {
+    if (!config) return;
+    try {
+      localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(sanitizeConfig(config)));
+    } catch (e) {
+      console.warn("[Draft] Não foi possível salvar rascunho local:", e);
+    }
+  }
+
+  function clearLocalDraft() {
+    try {
+      localStorage.removeItem(DRAFT_STORAGE_KEY);
+    } catch {}
+  }
+
+  function loadLocalDraft() {
+    try {
+      const raw = localStorage.getItem(DRAFT_STORAGE_KEY);
+      if (!raw) return null;
+      const parsed = sanitizeConfig(JSON.parse(raw));
+      return parsed && parsed.global && Array.isArray(parsed.rooms) ? parsed : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function saveRecentPublish(cfg) {
+    try {
+      localStorage.setItem(
+        RECENT_PUBLISH_KEY,
+        JSON.stringify({ savedAt: Date.now(), config: sanitizeConfig(cfg) })
+      );
+    } catch {}
+  }
+
+  function loadRecentPublish() {
+    try {
+      const raw = localStorage.getItem(RECENT_PUBLISH_KEY);
+      if (!raw) return null;
+      const obj = JSON.parse(raw);
+      if (!obj || !obj.config || Date.now() - (obj.savedAt || 0) > RECENT_PUBLISH_TTL_MS) {
+        localStorage.removeItem(RECENT_PUBLISH_KEY);
+        return null;
+      }
+      return sanitizeConfig(obj.config);
+    } catch {
+      return null;
+    }
+  }
+
   function setDirty(flag) {
     dirtyOnline = flag;
     $("#dirty-pill").classList.toggle("hidden", !flag);
+    $("#btn-discard-draft")?.classList.toggle("hidden", !flag);
   }
 
   function setUnityStatus(text, style = "warn") {
@@ -163,6 +218,7 @@
   }
 
   function onConfigEdited() {
+    saveLocalDraft();
     setDirty(true);
     if ($("#auto-apply-toggle").checked && unityReady) {
       clearTimeout(applyTimer);
@@ -272,21 +328,46 @@
   // =========================================================================
   // CARREGAMENTO DO BALANCE.JSON ONLINE
   // =========================================================================
-  async function loadOnlineBalanceJson() {
+  async function loadOnlineBalanceJson(ignoreLocalDraft = false) {
+    let onlineParsed = null;
     try {
       const resp = await fetch(`./balance.json?v=${Date.now()}`, { cache: "no-store" });
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-      const parsed = sanitizeConfig(await resp.json());
-      config = parsed;
-      if (!defaultsConfig) defaultsConfig = deepClone(parsed);
-      setSourceStatus("balance.json online", "ok");
-      setDirty(false);
-      renderAllEditors();
-      if (unityReady) pushBalanceToUnity(true);
+      onlineParsed = sanitizeConfig(await resp.json());
+      if (!defaultsConfig) defaultsConfig = deepClone(onlineParsed);
     } catch (err) {
       console.warn("[Balance] Não foi possível carregar ./balance.json:", err);
-      setSourceStatus("Aguardando Unity...", "warn");
     }
+
+    const draft = ignoreLocalDraft ? null : loadLocalDraft();
+    const recentPub = ignoreLocalDraft ? null : loadRecentPublish();
+
+    if (draft) {
+      config = draft;
+      setSourceStatus("Rascunho local restaurado", "warn");
+      setDirty(true);
+    } else if (recentPub) {
+      // Se o online ja alcançou o que foi publicado recentemente, limpa o cache temporario
+      if (onlineParsed && JSON.stringify(onlineParsed) === JSON.stringify(recentPub)) {
+        try { localStorage.removeItem(RECENT_PUBLISH_KEY); } catch {}
+        config = onlineParsed;
+        setSourceStatus("balance.json online", "ok");
+      } else {
+        config = recentPub;
+        setSourceStatus("Publicado agora (aguardando deploy)", "ok");
+      }
+      setDirty(false);
+    } else if (onlineParsed) {
+      config = onlineParsed;
+      setSourceStatus("balance.json online", "ok");
+      setDirty(false);
+    } else {
+      setSourceStatus("Aguardando Unity...", "warn");
+      return;
+    }
+
+    renderAllEditors();
+    if (unityReady) pushBalanceToUnity(true);
   }
 
   // =========================================================================
@@ -1341,17 +1422,36 @@
     };
   }
 
-  function openGitHubModal() {
+  function setGhModalError(msg) {
+    const el = $("#gh-modal-error");
+    if (!el) return;
+    if (msg) {
+      el.textContent = msg;
+      el.classList.remove("hidden");
+    } else {
+      el.textContent = "";
+      el.classList.add("hidden");
+    }
+  }
+
+  function openGitHubModal(autoPublishAfterSave = false) {
+    pendingPublishAfterConfig = !!autoPublishAfterSave;
     const gh = loadGitHubConfig();
     $("#gh-owner").value = gh.owner;
     $("#gh-repo").value = gh.repo;
     $("#gh-branch").value = gh.branch;
     $("#gh-path").value = gh.path;
     $("#gh-token").value = gh.token;
+    setGhModalError("");
+    $("#btn-save-gh-config").textContent = pendingPublishAfterConfig
+      ? "Salvar Token e Publicar Online"
+      : "Salvar Configuração";
     $("#modal-github").classList.remove("hidden");
   }
 
   function closeGitHubModal() {
+    pendingPublishAfterConfig = false;
+    setGhModalError("");
     $("#modal-github").classList.add("hidden");
   }
 
@@ -1366,8 +1466,8 @@
     if (!config) return;
     const gh = loadGitHubConfig();
     if (!gh.owner || !gh.repo || !gh.token) {
-      openGitHubModal();
-      toast("Configure o repositório e token do GitHub Pages para salvar online.", "info");
+      openGitHubModal(true);
+      setGhModalError("Cole o Personal Access Token (github_pat_...) abaixo para permitir salvar no GitHub.");
       return;
     }
 
@@ -1413,6 +1513,8 @@
         throw new Error(errBody.message || `Erro ao salvar no GitHub (HTTP ${putResp.status})`);
       }
 
+      clearLocalDraft();
+      saveRecentPublish(config);
       setDirty(false);
       setSourceStatus("Salvo Online (GitHub Pages)", "ok");
       toast("Balanceamento salvo online! O GitHub Pages atualizará para todos em ~30–60s.");
@@ -1455,6 +1557,7 @@
         config = parsed;
         renderAllEditors();
         setSourceStatus(`Importado: ${file.name}`, "accent");
+        saveLocalDraft();
         setDirty(true);
         pushBalanceToUnity(true);
         toast(`Arquivo ${file.name} carregado e aplicado no jogo!`);
@@ -1483,8 +1586,14 @@
     $("#btn-apply-live").addEventListener("click", () => pushBalanceToUnity(false));
     $("#btn-export-android").addEventListener("click", exportBalanceJsonForAndroid);
     $("#btn-save-online").addEventListener("click", saveBalanceOnlineGitHub);
-    $("#btn-gh-config").addEventListener("click", openGitHubModal);
+    $("#btn-gh-config").addEventListener("click", () => openGitHubModal(false));
     $("#btn-close-gh-modal").addEventListener("click", closeGitHubModal);
+    $("#btn-discard-draft")?.addEventListener("click", () => {
+      if (!confirm("Descartar o rascunho local e recarregar o balance.json publicado online?")) return;
+      clearLocalDraft();
+      loadOnlineBalanceJson(true);
+      toast("Rascunho descartado; versão online recarregada.", "info");
+    });
 
     $("#btn-import-json").addEventListener("click", () => $("#file-import-json").click());
     $("#file-import-json").addEventListener("change", (e) => {
@@ -1492,7 +1601,7 @@
       e.target.value = "";
     });
 
-    $("#btn-save-gh-config").addEventListener("click", () => {
+    $("#btn-save-gh-config").addEventListener("click", async () => {
       const payload = {
         owner: $("#gh-owner").value.trim(),
         repo: $("#gh-repo").value.trim(),
@@ -1500,9 +1609,22 @@
         path: $("#gh-path").value.trim() || "balance.json",
         token: $("#gh-token").value.trim(),
       };
+      if (!payload.owner || !payload.repo) {
+        setGhModalError("Preencha o Usuário (owner) e o Nome do Repositório (repo).");
+        return;
+      }
+      if (!payload.token) {
+        setGhModalError("O Personal Access Token está vazio! Gere o token no link abaixo e cole aqui antes de salvar.");
+        $("#gh-token").focus();
+        return;
+      }
+      const shouldPublish = pendingPublishAfterConfig;
       localStorage.setItem(GH_STORAGE_KEY, JSON.stringify(payload));
       closeGitHubModal();
-      toast("Configuração do GitHub Pages salva neste navegador!");
+      toast("Token e configuração salvos neste navegador!");
+      if (shouldPublish) {
+        await saveBalanceOnlineGitHub();
+      }
     });
 
     $("#btn-clear-gh-config").addEventListener("click", () => {
@@ -1585,6 +1707,7 @@
         config.global.presentBonusMultiplier = bonusMultiplier;
         config.global.presentBonusDuration = bonusDuration;
         renderGlobalEditor();
+        saveLocalDraft();
         setDirty(true);
       }
       sendToUnity(
@@ -1608,6 +1731,7 @@
         if (cmd === "ResetPacksConfig" && defaultsConfig && config) {
           config.packs = deepClone(defaultsConfig.packs);
           renderPacksAndSkinsEditor();
+          saveLocalDraft();
           setDirty(true);
         }
         sendToUnity(cmd);
@@ -1619,6 +1743,7 @@
       if (defaultsConfig) {
         config = deepClone(defaultsConfig);
         renderAllEditors();
+        saveLocalDraft();
         setDirty(true);
       }
       sendToUnity("ResetBalanceToDefaults");
