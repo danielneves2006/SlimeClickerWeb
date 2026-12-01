@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Slime Clicker!! — Estúdio de Balanceamento GD</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <div class="brand-dot" aria-hidden="true"></div>
+      <div>
+        <h1>Slime Clicker!! <span class="brand-sub">Estúdio GD</span></h1>
+        <div class="status-row">
+          <span id="unity-status" class="pill pill-warn">Carregando WebGL...</span>
+          <span id="balance-source-pill" class="pill pill-muted">Carregando balance.json...</span>
+          <span id="dirty-pill" class="pill pill-accent hidden">Alterações não salvas online</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <label class="toggle-inline" title="Envia cada alteração direto para o jogo em tempo real">
+        <input type="checkbox" id="auto-apply-toggle" checked />
+        <span>Auto-aplicar</span>
+      </label>
+      <button id="btn-apply-live" class="btn btn-secondary" title="Enviar valores atuais para o jogo agora">
+        Aplicar no Jogo
+      </button>
+      <button id="btn-import-json" class="btn btn-ghost" title="Carregar um arquivo balance.json do seu PC">
+        Importar JSON
+      </button>
+      <input type="file" id="file-import-json" accept=".json,application/json" class="hidden" />
+      <button id="btn-export-android" class="btn btn-info" title="Baixar balance.json pronto para importar na build Android">
+        Exportar JSON (Android)
+      </button>
+      <button id="btn-save-online" class="btn btn-primary" title="Publicar o balanceamento online no GitHub Pages para todos">
+        Salvar Online (Todos)
+      </button>
+      <button id="btn-gh-config" class="btn btn-icon" title="Configurar repositório/token do GitHub Pages">
+        ⚙
+      </button>
+    </div>
+  </header>
+
+  <main class="studio-grid">
+    <!-- Coluna esquerda: Jogo WebGL 9:16 + Telemetria ao vivo -->
+    <section class="stage-column">
+      <div class="phone-frame">
+        <div class="phone-screen">
+          <canvas id="unity-canvas" tabindex="-1"></canvas>
+          <div id="unity-loading" class="loading-overlay">
+            <div class="loading-card">
+              <div class="spinner"></div>
+              <div id="loading-label">Carregando Slime Clicker!! (WebGL)...</div>
+              <div class="progress-track">
+                <div id="loading-bar" class="progress-fill" style="width: 0%"></div>
+              </div>
+              <div id="loading-percent" class="loading-pct">0%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="telemetry-card">
+        <div class="telemetry-header">
+          <span>Telemetria em Tempo Real</span>
+          <button id="btn-refresh-telemetry" class="btn-mini">Atualizar</button>
+        </div>
+        <div class="telemetry-grid">
+          <div class="metric">
+            <span class="metric-label">Gosma</span>
+            <strong id="tel-goo">—</strong>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Clique / Crítico</span>
+            <strong id="tel-click">—</strong>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Chance Crítica</span>
+            <strong id="tel-crit">—</strong>
+          </div>
+          <div class="metric">
+            <span class="metric-label">AFK / seg</span>
+            <strong id="tel-afk">—</strong>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Multiplicador</span>
+            <strong id="tel-mult">—</strong>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Cuidados (F/D/H)</span>
+            <strong id="tel-care">—</strong>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Euforia</span>
+            <strong id="tel-euphoria">—</strong>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Próx. Anúncio</span>
+            <strong id="tel-ad">—</strong>
+          </div>
+        </div>
+        <div id="tel-foods" class="telemetry-foods hidden"></div>
+      </div>
+    </section>
+
+    <!-- Coluna direita: Painel com Abas -->
+    <section class="editor-column">
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="testing">Testes &amp; Resets</button>
+        <button class="tab" data-tab="global">Global</button>
+        <button class="tab" data-tab="rooms">Cômodos</button>
+        <button class="tab" data-tab="furniture">Móveis</button>
+        <button class="tab" data-tab="foods">Comidas</button>
+        <button class="tab" data-tab="stickers">Stickers</button>
+        <button class="tab" data-tab="packs">Pacotes &amp; Skins</button>
+      </nav>
+
+      <div class="tab-panels">
+        <!-- ABA 1: TESTES & RESETS -->
+        <div id="tab-testing" class="tab-panel active">
+          <div class="card">
+            <div class="card-head">
+              <h2>Gosma (Pulo Rápido)</h2>
+              <span class="hint">Altera imediatamente o saldo no jogo</span>
+            </div>
+            <div class="inline-form">
+              <input type="number" id="test-goo-input" value="10000" step="any" min="0" />
+              <button id="btn-set-goo" class="btn btn-secondary">Definir Gosma</button>
+              <button id="btn-add-goo" class="btn btn-primary">+ Adicionar</button>
+            </div>
+            <div class="chip-row">
+              <button class="chip" data-set-goo="0">Zerar (0)</button>
+              <button class="chip" data-add-goo="1000">+1K</button>
+              <button class="chip" data-add-goo="10000">+10K</button>
+              <button class="chip" data-add-goo="100000">+100K</button>
+              <button class="chip" data-add-goo="1000000">+1M</button>
+              <button class="chip" data-add-goo="1000000000">+1B</button>
+              <button class="chip" data-add-goo="1000000000000">+1T</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Cuidados &amp; Euforia</h2>
+              <span class="hint">Fome aceita até 150% quando Fruta Estranha está ativa</span>
+            </div>
+            <div class="slider-grid">
+              <label class="slider-row">
+                <span>Fome <strong id="lbl-hunger">50%</strong></span>
+                <input type="range" id="test-hunger" min="0" max="150" value="50" />
+              </label>
+              <label class="slider-row">
+                <span>Diversão <strong id="lbl-fun">50%</strong></span>
+                <input type="range" id="test-fun" min="0" max="100" value="50" />
+              </label>
+              <label class="slider-row">
+                <span>Higiene <strong id="lbl-hygiene">50%</strong></span>
+                <input type="range" id="test-hygiene" min="0" max="100" value="50" />
+              </label>
+            </div>
+            <div class="btn-row">
+              <button id="btn-apply-care" class="btn btn-primary">Aplicar Cuidados</button>
+              <button class="btn btn-ghost" data-care-preset="100,100,100">Tudo 100%</button>
+              <button class="btn btn-ghost" data-care-preset="50,50,50">Tudo 50%</button>
+              <button class="btn btn-ghost" data-care-preset="0,50,50">Fome 0%</button>
+              <button class="btn btn-ghost" data-care-preset="0,0,0">Tudo 0%</button>
+              <button id="btn-clear-foods" class="btn btn-ghost">Limpar Buffs de Comida</button>
+            </div>
+            <div class="divider"></div>
+            <div class="btn-row">
+              <button id="btn-euphoria-on" class="btn btn-secondary">Ativar Euforia</button>
+              <button id="btn-euphoria-x4" class="btn btn-secondary">Ativar Euforia x4 (Ad)</button>
+              <button id="btn-euphoria-off" class="btn btn-ghost">Desativar Euforia</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Presente Voador (Paraquedas)</h2>
+              <span class="hint">Controle de queda e tempo em tempo real</span>
+            </div>
+            <div class="form-grid-4">
+              <label class="field checkbox-field">
+                <input type="checkbox" id="test-present-enabled" checked />
+                <span>Presente caindo</span>
+              </label>
+              <label class="field">
+                <span>Intervalo (seg)</span>
+                <input type="number" id="test-present-interval" value="40" min="1" step="1" />
+              </label>
+              <label class="field">
+                <span>Multiplicador</span>
+                <input type="number" id="test-present-mult" value="500" min="1" step="10" />
+              </label>
+              <label class="field">
+                <span>Duração (seg)</span>
+                <input type="number" id="test-present-dur" value="7" min="1" step="1" />
+              </label>
+            </div>
+            <div class="btn-row">
+              <button id="btn-apply-present" class="btn btn-secondary">Aplicar Config do Presente</button>
+              <button id="btn-spawn-present" class="btn btn-primary">Soltar Presente Agora</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Pular Nível de Cômodos &amp; Móveis</h2>
+              <label class="toggle-inline">
+                <input type="checkbox" id="test-keep-furniture" checked />
+                <span>Manter níveis dos móveis ao pular cômodo</span>
+              </label>
+            </div>
+            <div id="test-rooms-jump" class="jump-grid-3"></div>
+            <div class="divider"></div>
+            <div id="test-furniture-jump" class="jump-grid-3"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Sistema de Anúncios &amp; Reset 07:00</h2>
+              <span class="hint">Escolha qual prêmio virá no próximo anúncio</span>
+            </div>
+            <div class="inline-form">
+              <select id="test-ad-step">
+                <option value="0">1º Anúncio — Euforia em dobro (x4)</option>
+                <option value="1">2º Anúncio — Pacote Golden grátis</option>
+                <option value="2">3º Anúncio — Pacote Comum grátis</option>
+                <option value="3">4º Anúncio — Pacote Comum grátis</option>
+                <option value="4">5º+ Anúncio — Gosma de 300 cliques</option>
+              </select>
+              <button id="btn-set-ad-step" class="btn btn-secondary">Definir Próx. Prêmio</button>
+              <button id="btn-trigger-daily-7h" class="btn btn-ghost">Simular Reset 07:00 (Ads + Stickers)</button>
+            </div>
+          </div>
+
+          <div class="card card-danger">
+            <div class="card-head">
+              <h2>Resets Granulares</h2>
+              <span class="hint">Resete apenas o que quiser testar</span>
+            </div>
+            <div class="reset-grid">
+              <button class="btn btn-danger-soft" data-reset="ResetSlimeSkins">Resetar Skins de Slime</button>
+              <button class="btn btn-danger-soft" data-reset="ResetFurnitureSkins">Resetar Skins de Móveis</button>
+              <button class="btn btn-danger-soft" data-reset="ResetStickers">Resetar Stickers (Álbum)</button>
+              <button class="btn btn-danger-soft" data-reset="ResetPacksConfig">Resetar Valor/Chances Pacotes</button>
+              <button class="btn btn-danger-soft" data-reset="ResetAdSystem">Resetar Anúncios &amp; Ordem</button>
+              <button class="btn btn-danger-soft" data-reset="ResetCare">Resetar Cuidados &amp; Euforia</button>
+              <button class="btn btn-danger-soft" data-reset="ResetRoomsAndFurniture">Resetar Cômodos &amp; Móveis</button>
+              <button class="btn btn-danger-soft" id="btn-reset-balance-defaults">Restaurar Balanceamento Padrão</button>
+            </div>
+            <div class="divider"></div>
+            <button id="btn-reset-all-save" class="btn btn-danger">
+              Resetar Save Completo (Começar do Zero)
+            </button>
+          </div>
+        </div>
+
+        <!-- ABA 2: GLOBAL -->
+        <div id="tab-global" class="tab-panel">
+          <div class="card">
+            <div class="card-head">
+              <h2>Parâmetros Globais do Jogo</h2>
+              <span class="hint">Atualiza clique, crítico, euforia, decaimento e presente em tempo real</span>
+            </div>
+            <div id="global-editor" class="form-grid-3"></div>
+          </div>
+        </div>
+
+        <!-- ABA 3: COMODOS -->
+        <div id="tab-rooms" class="tab-panel">
+          <div class="subtab-bar" id="room-subtabs"></div>
+          <div id="room-editor-root"></div>
+        </div>
+
+        <!-- ABA 4: MOVEIS -->
+        <div id="tab-furniture" class="tab-panel">
+          <div class="subtab-bar" id="furniture-subtabs"></div>
+          <div id="furniture-editor-root"></div>
+        </div>
+
+        <!-- ABA 5: COMIDAS -->
+        <div id="tab-foods" class="tab-panel">
+          <div id="foods-editor-root" class="stack"></div>
+        </div>
+
+        <!-- ABA 6: STICKERS -->
+        <div id="tab-stickers" class="tab-panel">
+          <div id="stickers-editor-root" class="stack"></div>
+        </div>
+
+        <!-- ABA 7: PACOTES & SKINS -->
+        <div id="tab-packs" class="tab-panel">
+          <div id="packs-editor-root" class="stack"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal de Configuração GitHub Pages (Salvar Online para Todos) -->
+  <div id="modal-github" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Publicação Online (GitHub Pages)</h3>
+        <button id="btn-close-gh-modal" class="btn-mini">✕</button>
+      </div>
+      <p class="hint">
+        Ao clicar em <strong>Salvar Online (Todos)</strong>, o site atualiza o arquivo
+        <code>balance.json</code> direto no seu repositório do GitHub Pages. Assim, todos que
+        abrirem o link passam a jogar com o novo balanceamento automaticamente.
+      </p>
+      <div class="stack-sm">
+        <label class="field">
+          <span>Usuário / Organização do GitHub (owner)</span>
+          <input type="text" id="gh-owner" placeholder="ex: danielneves" />
+        </label>
+        <label class="field">
+          <span>Nome do Repositório (repo)</span>
+          <input type="text" id="gh-repo" placeholder="ex: slime-clicker-gd" />
+        </label>
+        <div class="form-grid-2">
+          <label class="field">
+            <span>Branch</span>
+            <input type="text" id="gh-branch" value="main" />
+          </label>
+          <label class="field">
+            <span>Caminho do balance.json no repo</span>
+            <input type="text" id="gh-path" value="balance.json" />
+          </label>
+        </div>
+        <label class="field">
+          <span>Personal Access Token (Fine-Grained: Contents Read &amp; Write)</span>
+          <input type="password" id="gh-token" placeholder="github_pat_..." autocomplete="off" />
+        </label>
+        <p class="hint small">
+          O token fica salvo apenas no navegador deste computador (<code>localStorage</code>) e nunca é enviado para nenhum servidor além da API oficial do GitHub.
+        </p>
+      </div>
+      <div class="modal-actions">
+        <button id="btn-clear-gh-config" class="btn btn-ghost">Limpar Token</button>
+        <button id="btn-save-gh-config" class="btn btn-primary">Salvar Configuração</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="webgl/Build/webgl.loader.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

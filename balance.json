@@ -1,0 +1,729 @@
+{
+    "schemaVersion": 1,
+    "global": {
+        "baseGooPerClick": 1.0,
+        "critMultiplier": 5.0,
+        "maxHungerEatMargin": 0.03999999910593033,
+        "euphoriaTriggerThreshold": 0.949999988079071,
+        "euphoriaDurationHours": 4.0,
+        "hungerDecayPerHour": 0.10000000149011612,
+        "funDecayPerHour": 0.10000000149011612,
+        "hygieneDecayPerHour": 0.10000000149011612,
+        "presentEnabled": true,
+        "presentSpawnInterval": 40.0,
+        "presentBonusMultiplier": 500.0,
+        "presentBonusDuration": 7.0
+    },
+    "rooms": [
+        {
+            "roomKind": 0,
+            "roomName": "Quarto",
+            "maxLevel": 100,
+            "unlockRequirementLevel": 0,
+            "maxLevelGainPerComodo": 5,
+            "useManualTable": false,
+            "baseCost": 1000.0,
+            "costGrowth": 2.0,
+            "baseClickPerLevel": 1.0,
+            "manualLevels": []
+        },
+        {
+            "roomKind": 1,
+            "roomName": "Cozinha",
+            "maxLevel": 100,
+            "unlockRequirementLevel": 30,
+            "maxLevelGainPerComodo": 5,
+            "useManualTable": false,
+            "baseCost": 1000.0,
+            "costGrowth": 2.0,
+            "baseClickPerLevel": 1.0,
+            "manualLevels": []
+        },
+        {
+            "roomKind": 2,
+            "roomName": "Banheiro",
+            "maxLevel": 100,
+            "unlockRequirementLevel": 30,
+            "maxLevelGainPerComodo": 5,
+            "useManualTable": false,
+            "baseCost": 1000.0,
+            "costGrowth": 2.0,
+            "baseClickPerLevel": 1.0,
+            "manualLevels": []
+        }
+    ],
+    "furniture": [
+        {
+            "furnitureKind": 0,
+            "furnitureName": "Cama",
+            "roomKind": 0,
+            "unlockLevel": 2,
+            "levelCap": 100,
+            "useManualTable": false,
+            "baseCost": 5.0,
+            "costGrowth": 1.399999976158142,
+            "effectBase": 5.0,
+            "effectGrowth": 2.0,
+            "manualLevels": []
+        },
+        {
+            "furnitureKind": 1,
+            "furnitureName": "Guarda-roupas",
+            "roomKind": 0,
+            "unlockLevel": 5,
+            "levelCap": 100,
+            "useManualTable": false,
+            "baseCost": 42.0,
+            "costGrowth": 1.399999976158142,
+            "effectBase": 1.2000000476837159,
+            "effectGrowth": 1.2000000476837159,
+            "manualLevels": []
+        },
+        {
+            "furnitureKind": 2,
+            "furnitureName": "Cômoda",
+            "roomKind": 0,
+            "unlockLevel": 10,
+            "levelCap": 100,
+            "useManualTable": false,
+            "baseCost": 1185.0,
+            "costGrowth": 1.399999976158142,
+            "effectBase": 0.0035000001080334188,
+            "effectGrowth": 0.0,
+            "manualLevels": []
+        },
+        {
+            "furnitureKind": 3,
+            "furnitureName": "Vaso",
+            "roomKind": 2,
+            "unlockLevel": 2,
+            "levelCap": 100,
+            "useManualTable": false,
+            "baseCost": 5.0,
+            "costGrowth": 1.399999976158142,
+            "effectBase": 5.0,
+            "effectGrowth": 2.0,
+            "manualLevels": []
+        },
+        {
+            "furnitureKind": 4,
+            "furnitureName": "Banheira",
+            "roomKind": 2,
+            "unlockLevel": 5,
+            "levelCap": 100,
+            "useManualTable": false,
+            "baseCost": 42.0,
+            "costGrowth": 1.399999976158142,
+            "effectBase": 1.2000000476837159,
+            "effectGrowth": 1.2000000476837159,
+            "manualLevels": []
+        },
+        {
+            "furnitureKind": 5,
+            "furnitureName": "Pia",
+            "roomKind": 2,
+            "unlockLevel": 10,
+            "levelCap": 100,
+            "useManualTable": false,
+            "baseCost": 1185.0,
+            "costGrowth": 1.399999976158142,
+            "effectBase": 0.0035000001080334188,
+            "effectGrowth": 0.0,
+            "manualLevels": []
+        },
+        {
+            "furnitureKind": 6,
+            "furnitureName": "Geladeira",
+            "roomKind": 1,
+            "unlockLevel": 2,
+            "levelCap": 100,
+            "useManualTable": false,
+            "baseCost": 5.0,
+            "costGrowth": 1.399999976158142,
+            "effectBase": 5.0,
+            "effectGrowth": 2.0,
+            "manualLevels": []
+        },
+        {
+            "furnitureKind": 7,
+            "furnitureName": "Microondas",
+            "roomKind": 1,
+            "unlockLevel": 5,
+            "levelCap": 100,
+            "useManualTable": false,
+            "baseCost": 42.0,
+            "costGrowth": 1.399999976158142,
+            "effectBase": 1.2000000476837159,
+            "effectGrowth": 1.2000000476837159,
+            "manualLevels": []
+        },
+        {
+            "furnitureKind": 8,
+            "furnitureName": "Mesa",
+            "roomKind": 1,
+            "unlockLevel": 10,
+            "levelCap": 100,
+            "useManualTable": false,
+            "baseCost": 1185.0,
+            "costGrowth": 1.399999976158142,
+            "effectBase": 0.0035000001080334188,
+            "effectGrowth": 0.0,
+            "manualLevels": []
+        }
+    ],
+    "foods": [
+        {
+            "foodName": "Pizza de Abacaxi",
+            "order": 1,
+            "tiers": [
+                {
+                    "rarity": 0,
+                    "price": 40,
+                    "hungerRestore": 0.4000000059604645,
+                    "effect": 1,
+                    "effectValue": 0.15000000596046449,
+                    "effectDurationMinutes": 15.0
+                },
+                {
+                    "rarity": 1,
+                    "price": 90,
+                    "hungerRestore": 0.4000000059604645,
+                    "effect": 1,
+                    "effectValue": 0.3499999940395355,
+                    "effectDurationMinutes": 15.0
+                },
+                {
+                    "rarity": 2,
+                    "price": 200,
+                    "hungerRestore": 0.4000000059604645,
+                    "effect": 1,
+                    "effectValue": 0.800000011920929,
+                    "effectDurationMinutes": 15.0
+                }
+            ]
+        },
+        {
+            "foodName": "Cookie",
+            "order": 2,
+            "tiers": [
+                {
+                    "rarity": 0,
+                    "price": 25,
+                    "hungerRestore": 0.15000000596046449,
+                    "effect": 2,
+                    "effectValue": 50.0,
+                    "effectDurationMinutes": 0.0
+                },
+                {
+                    "rarity": 1,
+                    "price": 60,
+                    "hungerRestore": 0.15000000596046449,
+                    "effect": 2,
+                    "effectValue": 150.0,
+                    "effectDurationMinutes": 0.0
+                },
+                {
+                    "rarity": 2,
+                    "price": 140,
+                    "hungerRestore": 0.15000000596046449,
+                    "effect": 2,
+                    "effectValue": 300.0,
+                    "effectDurationMinutes": 0.0
+                }
+            ]
+        },
+        {
+            "foodName": "Pudim de Frutas",
+            "order": 3,
+            "tiers": [
+                {
+                    "rarity": 0,
+                    "price": 30,
+                    "hungerRestore": 0.30000001192092898,
+                    "effect": 3,
+                    "effectValue": 5.0,
+                    "effectDurationMinutes": 0.0
+                },
+                {
+                    "rarity": 1,
+                    "price": 70,
+                    "hungerRestore": 0.30000001192092898,
+                    "effect": 3,
+                    "effectValue": 15.0,
+                    "effectDurationMinutes": 0.0
+                },
+                {
+                    "rarity": 2,
+                    "price": 150,
+                    "hungerRestore": 0.30000001192092898,
+                    "effect": 3,
+                    "effectValue": 30.0,
+                    "effectDurationMinutes": 0.0
+                }
+            ]
+        },
+        {
+            "foodName": "Sanduíche de Queijo",
+            "order": 4,
+            "tiers": [
+                {
+                    "rarity": 0,
+                    "price": 35,
+                    "hungerRestore": 0.3499999940395355,
+                    "effect": 4,
+                    "effectValue": 0.05000000074505806,
+                    "effectDurationMinutes": 0.0
+                },
+                {
+                    "rarity": 1,
+                    "price": 80,
+                    "hungerRestore": 0.3499999940395355,
+                    "effect": 4,
+                    "effectValue": 0.10000000149011612,
+                    "effectDurationMinutes": 0.0
+                },
+                {
+                    "rarity": 2,
+                    "price": 180,
+                    "hungerRestore": 0.3499999940395355,
+                    "effect": 4,
+                    "effectValue": 0.20000000298023225,
+                    "effectDurationMinutes": 0.0
+                }
+            ]
+        },
+        {
+            "foodName": "Milk-shake de Morango",
+            "order": 5,
+            "tiers": [
+                {
+                    "rarity": 0,
+                    "price": 30,
+                    "hungerRestore": 0.30000001192092898,
+                    "effect": 5,
+                    "effectValue": 0.029999999329447748,
+                    "effectDurationMinutes": 0.0
+                },
+                {
+                    "rarity": 1,
+                    "price": 70,
+                    "hungerRestore": 0.30000001192092898,
+                    "effect": 5,
+                    "effectValue": 0.07000000029802323,
+                    "effectDurationMinutes": 0.0
+                },
+                {
+                    "rarity": 2,
+                    "price": 160,
+                    "hungerRestore": 0.30000001192092898,
+                    "effect": 5,
+                    "effectValue": 0.15000000596046449,
+                    "effectDurationMinutes": 0.0
+                }
+            ]
+        },
+        {
+            "foodName": "Omelete de Cogumelos",
+            "order": 6,
+            "tiers": [
+                {
+                    "rarity": 0,
+                    "price": 45,
+                    "hungerRestore": 0.3499999940395355,
+                    "effect": 6,
+                    "effectValue": 0.019999999552965165,
+                    "effectDurationMinutes": 15.0
+                },
+                {
+                    "rarity": 1,
+                    "price": 100,
+                    "hungerRestore": 0.3499999940395355,
+                    "effect": 6,
+                    "effectValue": 0.05000000074505806,
+                    "effectDurationMinutes": 15.0
+                },
+                {
+                    "rarity": 2,
+                    "price": 220,
+                    "hungerRestore": 0.3499999940395355,
+                    "effect": 6,
+                    "effectValue": 0.10000000149011612,
+                    "effectDurationMinutes": 15.0
+                }
+            ]
+        },
+        {
+            "foodName": "Panquecas com Mel",
+            "order": 7,
+            "tiers": [
+                {
+                    "rarity": 1,
+                    "price": 120,
+                    "hungerRestore": 0.4000000059604645,
+                    "effect": 7,
+                    "effectValue": 2.0,
+                    "effectDurationMinutes": 0.0
+                },
+                {
+                    "rarity": 2,
+                    "price": 280,
+                    "hungerRestore": 0.4000000059604645,
+                    "effect": 7,
+                    "effectValue": 3.0,
+                    "effectDurationMinutes": 0.0
+                }
+            ]
+        },
+        {
+            "foodName": "Macarrão Cremoso",
+            "order": 8,
+            "tiers": [
+                {
+                    "rarity": 1,
+                    "price": 110,
+                    "hungerRestore": 0.44999998807907107,
+                    "effect": 8,
+                    "effectValue": 0.11999999731779099,
+                    "effectDurationMinutes": 15.0
+                },
+                {
+                    "rarity": 2,
+                    "price": 250,
+                    "hungerRestore": 0.44999998807907107,
+                    "effect": 8,
+                    "effectValue": 0.25,
+                    "effectDurationMinutes": 15.0
+                }
+            ]
+        },
+        {
+            "foodName": "Bolo de Chocolate",
+            "order": 9,
+            "tiers": [
+                {
+                    "rarity": 2,
+                    "price": 350,
+                    "hungerRestore": 0.5,
+                    "effect": 9,
+                    "effectValue": 0.20000000298023225,
+                    "effectDurationMinutes": 0.0
+                }
+            ]
+        },
+        {
+            "foodName": "Fruta Estranha",
+            "order": 10,
+            "tiers": [
+                {
+                    "rarity": 2,
+                    "price": 300,
+                    "hungerRestore": 0.0,
+                    "effect": 10,
+                    "effectValue": 0.5,
+                    "effectDurationMinutes": 240.0
+                }
+            ]
+        }
+    ],
+    "stickers": [
+        {
+            "key": "Capivara Tranquila",
+            "stickerName": "Capivara Tranquila",
+            "order": 1,
+            "baseRarity": 0,
+            "effectKind": 1,
+            "valueComum": 0.15000000596046449,
+            "valueEpico": 0.3499999940395355,
+            "valueLendario": 0.800000011920929
+        },
+        {
+            "key": "Controle Retrô",
+            "stickerName": "Controle Retrô",
+            "order": 2,
+            "baseRarity": 0,
+            "effectKind": 2,
+            "valueComum": 0.10000000149011612,
+            "valueEpico": 0.25,
+            "valueLendario": 0.6000000238418579
+        },
+        {
+            "key": "Martelo",
+            "stickerName": "Martelo",
+            "order": 3,
+            "baseRarity": 0,
+            "effectKind": 4,
+            "valueComum": 0.15000000596046449,
+            "valueEpico": 0.30000001192092898,
+            "valueLendario": 0.5
+        },
+        {
+            "key": "Dino",
+            "stickerName": "Dino",
+            "order": 4,
+            "baseRarity": 0,
+            "effectKind": 6,
+            "valueComum": 0.10000000149011612,
+            "valueEpico": 0.25,
+            "valueLendario": 0.5
+        },
+        {
+            "key": "Bichinho Virtual",
+            "stickerName": "Bichinho Virtual",
+            "order": 5,
+            "baseRarity": 1,
+            "effectKind": 7,
+            "valueComum": 0.0,
+            "valueEpico": 0.25,
+            "valueLendario": 0.5
+        },
+        {
+            "key": "Trevo da Sorte",
+            "stickerName": "Trevo da Sorte",
+            "order": 6,
+            "baseRarity": 1,
+            "effectKind": 10,
+            "valueComum": 0.0,
+            "valueEpico": 0.15000000596046449,
+            "valueLendario": 0.30000001192092898
+        },
+        {
+            "key": "Rato Chef",
+            "stickerName": "Rato Chef",
+            "order": 7,
+            "baseRarity": 1,
+            "effectKind": 8,
+            "valueComum": 0.0,
+            "valueEpico": 0.25,
+            "valueLendario": 0.5
+        },
+        {
+            "key": "Caixa com Gatinho",
+            "stickerName": "Caixa com Gatinho",
+            "order": 8,
+            "baseRarity": 2,
+            "effectKind": 5,
+            "valueComum": 0.0,
+            "valueEpico": 0.0,
+            "valueLendario": 0.25
+        },
+        {
+            "key": "Walkman",
+            "stickerName": "Walkman",
+            "order": 9,
+            "baseRarity": 2,
+            "effectKind": 3,
+            "valueComum": 0.0,
+            "valueEpico": 0.0,
+            "valueLendario": 1.0
+        },
+        {
+            "key": "Bolo de Morango",
+            "stickerName": "Bolo de Morango",
+            "order": 10,
+            "baseRarity": 2,
+            "effectKind": 9,
+            "valueComum": 0.0,
+            "valueEpico": 0.0,
+            "valueLendario": 5.0
+        }
+    ],
+    "packs": {
+        "comumPrice": 2000.0,
+        "goldenPrice": 10000.0,
+        "comumChances": [
+            60.0,
+            30.0,
+            10.0
+        ],
+        "goldenChances": [
+            30.0,
+            40.0,
+            30.0
+        ],
+        "legendaryDuplicateClicks": 300
+    },
+    "furnitureSkins": [
+        {
+            "skinId": "cama_padrao",
+            "skinName": "Padrão",
+            "ownerName": "Cama",
+            "price": 0
+        },
+        {
+            "skinId": "cama_rosa",
+            "skinName": "Cama Rosa",
+            "ownerName": "Cama",
+            "price": 300
+        },
+        {
+            "skinId": "cama_amarela",
+            "skinName": "Cama Amarela",
+            "ownerName": "Cama",
+            "price": 300
+        },
+        {
+            "skinId": "guarda_padrao",
+            "skinName": "Padrão",
+            "ownerName": "Guarda-roupas",
+            "price": 0
+        },
+        {
+            "skinId": "guarda_verde",
+            "skinName": "Guarda-roupas Verde",
+            "ownerName": "Guarda-roupas",
+            "price": 1500
+        },
+        {
+            "skinId": "guarda_azul",
+            "skinName": "Guarda-roupas Azul",
+            "ownerName": "Guarda-roupas",
+            "price": 1500
+        },
+        {
+            "skinId": "comoda_padrao",
+            "skinName": "Padrão",
+            "ownerName": "Cômoda",
+            "price": 0
+        },
+        {
+            "skinId": "comoda_verde",
+            "skinName": "Comoda Verde",
+            "ownerName": "Cômoda",
+            "price": 6000
+        },
+        {
+            "skinId": "comoda_azul",
+            "skinName": "Comoda Azul",
+            "ownerName": "Cômoda",
+            "price": 6000
+        },
+        {
+            "skinId": "vaso_padrao",
+            "skinName": "Padrão",
+            "ownerName": "Vaso",
+            "price": 0
+        },
+        {
+            "skinId": "vaso_laranja",
+            "skinName": "Vaso Laranja",
+            "ownerName": "Vaso",
+            "price": 300
+        },
+        {
+            "skinId": "vaso_rosa",
+            "skinName": "Vaso Rosa",
+            "ownerName": "Vaso",
+            "price": 1500
+        },
+        {
+            "skinId": "banheira_padrao",
+            "skinName": "Padrão",
+            "ownerName": "Banheira",
+            "price": 0
+        },
+        {
+            "skinId": "banheira_laranja",
+            "skinName": "Banheira Laranja",
+            "ownerName": "Banheira",
+            "price": 300
+        },
+        {
+            "skinId": "banheira_rosa",
+            "skinName": "Banheira Rosa",
+            "ownerName": "Banheira",
+            "price": 1500
+        },
+        {
+            "skinId": "pia_padrao",
+            "skinName": "Padrão",
+            "ownerName": "Pia",
+            "price": 0
+        },
+        {
+            "skinId": "pia_laranja",
+            "skinName": "Pia Laranja",
+            "ownerName": "Pia",
+            "price": 300
+        },
+        {
+            "skinId": "pia_rosa",
+            "skinName": "Pia Rosa",
+            "ownerName": "Pia",
+            "price": 1500
+        },
+        {
+            "skinId": "geladeira_padrao",
+            "skinName": "Padrão",
+            "ownerName": "Geladeira",
+            "price": 0
+        },
+        {
+            "skinId": "geladeira_azul",
+            "skinName": "Geladeira Azul",
+            "ownerName": "Geladeira",
+            "price": 1500
+        },
+        {
+            "skinId": "geladeira_roxa",
+            "skinName": "Geladeira Roxa",
+            "ownerName": "Geladeira",
+            "price": 6000
+        },
+        {
+            "skinId": "microondas_padrao",
+            "skinName": "Padrão",
+            "ownerName": "Microondas",
+            "price": 0
+        },
+        {
+            "skinId": "microondas_azul",
+            "skinName": "Microondas Azul",
+            "ownerName": "Microondas",
+            "price": 1500
+        },
+        {
+            "skinId": "microondas_roxo",
+            "skinName": "Microondas Roxo",
+            "ownerName": "Microondas",
+            "price": 6000
+        },
+        {
+            "skinId": "mesa_padrao",
+            "skinName": "Padrão",
+            "ownerName": "Mesa",
+            "price": 0
+        },
+        {
+            "skinId": "mesa_carvalho",
+            "skinName": "Mesa Carvalho",
+            "ownerName": "Mesa",
+            "price": 1500
+        },
+        {
+            "skinId": "mesa_cerejeira",
+            "skinName": "Mesa Cerejeira",
+            "ownerName": "Mesa",
+            "price": 6000
+        }
+    ],
+    "slimeSkins": [
+        {
+            "skinId": "blue_king",
+            "skinName": "Slime Azul (Padrão)",
+            "ownerName": "Slime",
+            "price": 0
+        },
+        {
+            "skinId": "magenta_king",
+            "skinName": "Slime Magenta",
+            "ownerName": "Slime",
+            "price": 750
+        },
+        {
+            "skinId": "green_arrow",
+            "skinName": "Slime Verde",
+            "ownerName": "Slime",
+            "price": 1500
+        }
+    ]
+}
