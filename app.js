@@ -37,9 +37,9 @@
     4: { label: "Desconto próx. móvel", unit: "%", scale: 100, hasDuration: false },
     5: { label: "Desconto próx. cômodo", unit: "%", scale: 100, hasDuration: false },
     6: { label: "+Chance crítica", unit: "%", scale: 100, hasDuration: true },
-    7: { label: "+Stickers próx. pacote", unit: "stickers", scale: 1, hasDuration: false },
-    8: { label: "+Chance eventos aleatórios", unit: "%", scale: 100, hasDuration: true },
-    9: { label: "Restaura Higiene + Diversão", unit: "%", scale: 100, hasDuration: false },
+    7: { label: "Stickers no próx. pacote", unit: "stickers", scale: 1, hasDuration: false },
+    8: { label: "-Tempo de queda do presente", unit: "%", scale: 100, hasDuration: true },
+    9: { label: "Gosma instantânea (% custo do cômodo)", unit: "%", scale: 100, hasDuration: false },
     10: { label: "+Fome máxima (Fruta Estranha)", unit: "%", scale: 100, hasDuration: true },
   };
 
@@ -1462,6 +1462,71 @@
     return btoa(binary);
   }
 
+  const GH_SHA_STORAGE_KEY = "clickergochi_gd_gh_sha_v1";
+
+  function loadTrackedSha(targetKey) {
+    try {
+      const data = JSON.parse(localStorage.getItem(GH_SHA_STORAGE_KEY) || "null");
+      if (data && data.key === targetKey && Date.now() - (data.ts || 0) < 5 * 60 * 1000) {
+        return data;
+      }
+    } catch {}
+    return null;
+  }
+
+  function saveTrackedSha(targetKey, prevSha, newSha) {
+    if (!newSha) return;
+    try {
+      localStorage.setItem(
+        GH_SHA_STORAGE_KEY,
+        JSON.stringify({ key: targetKey, prevSha: prevSha || "", newSha, ts: Date.now() })
+      );
+    } catch {}
+  }
+
+  async function fetchFreshGitHubFileSha(gh, headers, useGitTreeFallback = false) {
+    const cleanPath = gh.path.replace(/^\/+/, "");
+    const repoBase = `https://api.github.com/repos/${encodeURIComponent(gh.owner)}/${encodeURIComponent(gh.repo)}`;
+
+    if (useGitTreeFallback) {
+      // Fallback direto na árvore Git (nunca fica preso no cache de 60s da Contents API)
+      const refResp = await fetch(
+        `${repoBase}/git/ref/heads/${encodeURIComponent(gh.branch)}?_=${Date.now()}`,
+        { headers, cache: "no-store" }
+      );
+      if (refResp.ok) {
+        const refData = await refResp.json();
+        const commitSha = refData?.object?.sha;
+        if (commitSha) {
+          const treeResp = await fetch(
+            `${repoBase}/git/trees/${encodeURIComponent(commitSha)}?recursive=1&_=${Date.now()}`,
+            { headers, cache: "no-store" }
+          );
+          if (treeResp.ok) {
+            const treeData = await treeResp.json();
+            const item = Array.isArray(treeData.tree)
+              ? treeData.tree.find((t) => t.path === cleanPath)
+              : null;
+            return item ? item.sha : undefined;
+          }
+        }
+      }
+    }
+
+    const apiUrl = `${repoBase}/contents/${cleanPath}`;
+    const getResp = await fetch(
+      `${apiUrl}?ref=${encodeURIComponent(gh.branch)}&_=${Date.now()}`,
+      { headers, cache: "no-store" }
+    );
+    if (getResp.ok) {
+      const info = await getResp.json();
+      return info.sha;
+    }
+    if (getResp.status === 404) return undefined;
+    const errBody = await getResp.json().catch(() => ({}));
+    throw new Error(errBody.message || `Falha ao ler arquivo no GitHub (HTTP ${getResp.status})`);
+  }
+
   async function saveBalanceOnlineGitHub() {
     if (!config) return;
     const gh = loadGitHubConfig();
@@ -1477,41 +1542,54 @@
     btn.textContent = "Publicando...";
 
     try {
-      const apiUrl = `https://api.github.com/repos/${encodeURIComponent(gh.owner)}/${encodeURIComponent(gh.repo)}/contents/${gh.path.replace(/^\/+/, "")}`;
+      const cleanPath = gh.path.replace(/^\/+/, "");
+      const targetKey = `${gh.owner}/${gh.repo}@${gh.branch}:${cleanPath}`;
+      const apiUrl = `https://api.github.com/repos/${encodeURIComponent(gh.owner)}/${encodeURIComponent(gh.repo)}/contents/${cleanPath}`;
       const headers = {
         Authorization: `Bearer ${gh.token}`,
         Accept: "application/vnd.github+json",
         "X-GitHub-Api-Version": "2022-11-28",
       };
 
-      // 1. Busca SHA atual do balance.json (se já existir)
-      let sha = undefined;
-      const getResp = await fetch(`${apiUrl}?ref=${encodeURIComponent(gh.branch)}`, { headers });
-      if (getResp.ok) {
-        const info = await getResp.json();
-        sha = info.sha;
-      } else if (getResp.status !== 404) {
-        const errBody = await getResp.json().catch(() => ({}));
-        throw new Error(errBody.message || `Falha ao ler arquivo no GitHub (HTTP ${getResp.status})`);
+      const prettyJson = JSON.stringify(sanitizeConfig(config), null, 4);
+      const encodedContent = utf8ToBase64(prettyJson);
+
+      const doCommit = async (sha) => {
+        return fetch(apiUrl, {
+          method: "PUT",
+          headers: { ...headers, "Content-Type": "application/json" },
+          cache: "no-store",
+          body: JSON.stringify({
+            message: `GD Balance update (${new Date().toLocaleString("pt-BR")})`,
+            content: encodedContent,
+            branch: gh.branch,
+            ...(sha ? { sha } : {}),
+          }),
+        });
+      };
+
+      // 1. Busca SHA atual (evitando cache do navegador e respeitando SHA recem-commitado)
+      let sha = await fetchFreshGitHubFileSha(gh, headers, false);
+      const tracked = loadTrackedSha(targetKey);
+      if (tracked && tracked.newSha && sha === tracked.prevSha) {
+        sha = tracked.newSha;
       }
 
-      // 2. Faz commit do novo balance.json
-      const prettyJson = JSON.stringify(sanitizeConfig(config), null, 4);
-      const putResp = await fetch(apiUrl, {
-        method: "PUT",
-        headers: { ...headers, "Content-Type": "application/json" },
-        body: JSON.stringify({
-          message: `GD Balance update (${new Date().toLocaleString("pt-BR")})`,
-          content: utf8ToBase64(prettyJson),
-          branch: gh.branch,
-          ...(sha ? { sha } : {}),
-        }),
-      });
+      // 2. Faz commit do novo balance.json (com retry automatico em caso de HTTP 409)
+      let putResp = await doCommit(sha);
+      if (putResp.status === 409) {
+        sha = await fetchFreshGitHubFileSha(gh, headers, true);
+        putResp = await doCommit(sha);
+      }
 
       if (!putResp.ok) {
         const errBody = await putResp.json().catch(() => ({}));
         throw new Error(errBody.message || `Erro ao salvar no GitHub (HTTP ${putResp.status})`);
       }
+
+      const putData = await putResp.json().catch(() => ({}));
+      const newSha = putData?.content?.sha;
+      saveTrackedSha(targetKey, sha, newSha);
 
       clearLocalDraft();
       saveRecentPublish(config);
