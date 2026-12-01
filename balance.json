@@ -1,18 +1,18 @@
 {
     "schemaVersion": 1,
     "global": {
-        "baseGooPerClick": 1.0,
-        "critMultiplier": 5.0,
-        "maxHungerEatMargin": 0.03999999910593033,
-        "euphoriaTriggerThreshold": 0.949999988079071,
-        "euphoriaDurationHours": 4.0,
-        "hungerDecayPerHour": 0.10000000149011612,
-        "funDecayPerHour": 0.10000000149011612,
-        "hygieneDecayPerHour": 0.10000000149011612,
+        "baseGooPerClick": 1,
+        "critMultiplier": 5,
+        "maxHungerEatMargin": 0.04,
+        "euphoriaTriggerThreshold": 0.95,
+        "euphoriaDurationHours": 4,
+        "hungerDecayPerHour": 0.1,
+        "funDecayPerHour": 0.1,
+        "hygieneDecayPerHour": 0.1,
         "presentEnabled": true,
-        "presentSpawnInterval": 40.0,
-        "presentBonusMultiplier": 500.0,
-        "presentBonusDuration": 7.0
+        "presentSpawnInterval": 40,
+        "presentBonusMultiplier": 500,
+        "presentBonusDuration": 7
     },
     "rooms": [
         {
@@ -22,9 +22,9 @@
             "unlockRequirementLevel": 0,
             "maxLevelGainPerComodo": 5,
             "useManualTable": false,
-            "baseCost": 1000.0,
-            "costGrowth": 2.0,
-            "baseClickPerLevel": 1.0,
+            "baseCost": 1000,
+            "costGrowth": 2,
+            "baseClickPerLevel": 1,
             "manualLevels": []
         },
         {
@@ -34,9 +34,9 @@
             "unlockRequirementLevel": 30,
             "maxLevelGainPerComodo": 5,
             "useManualTable": false,
-            "baseCost": 1000.0,
-            "costGrowth": 2.0,
-            "baseClickPerLevel": 1.0,
+            "baseCost": 1000,
+            "costGrowth": 2,
+            "baseClickPerLevel": 1,
             "manualLevels": []
         },
         {
@@ -46,9 +46,9 @@
             "unlockRequirementLevel": 30,
             "maxLevelGainPerComodo": 5,
             "useManualTable": false,
-            "baseCost": 1000.0,
-            "costGrowth": 2.0,
-            "baseClickPerLevel": 1.0,
+            "baseCost": 1000,
+            "costGrowth": 2,
+            "baseClickPerLevel": 1,
             "manualLevels": []
         }
     ],
@@ -60,10 +60,10 @@
             "unlockLevel": 2,
             "levelCap": 100,
             "useManualTable": false,
-            "baseCost": 5.0,
-            "costGrowth": 1.399999976158142,
-            "effectBase": 5.0,
-            "effectGrowth": 2.0,
+            "baseCost": 5,
+            "costGrowth": 1.4,
+            "effectBase": 5,
+            "effectGrowth": 2,
             "manualLevels": []
         },
         {
@@ -73,10 +73,10 @@
             "unlockLevel": 5,
             "levelCap": 100,
             "useManualTable": false,
-            "baseCost": 42.0,
-            "costGrowth": 1.399999976158142,
-            "effectBase": 1.2000000476837159,
-            "effectGrowth": 1.2000000476837159,
+            "baseCost": 42,
+            "costGrowth": 1.4,
+            "effectBase": 1.2,
+            "effectGrowth": 1.2,
             "manualLevels": []
         },
         {
@@ -86,10 +86,10 @@
             "unlockLevel": 10,
             "levelCap": 100,
             "useManualTable": false,
-            "baseCost": 1185.0,
-            "costGrowth": 1.399999976158142,
-            "effectBase": 0.0035000001080334188,
-            "effectGrowth": 0.0,
+            "baseCost": 1185,
+            "costGrowth": 1.4,
+            "effectBase": 0.0035,
+            "effectGrowth": 0,
             "manualLevels": []
         },
         {
@@ -99,10 +99,10 @@
             "unlockLevel": 2,
             "levelCap": 100,
             "useManualTable": false,
-            "baseCost": 5.0,
-            "costGrowth": 1.399999976158142,
-            "effectBase": 5.0,
-            "effectGrowth": 2.0,
+            "baseCost": 5,
+            "costGrowth": 1.4,
+            "effectBase": 5,
+            "effectGrowth": 2,
             "manualLevels": []
         },
         {
@@ -112,10 +112,10 @@
             "unlockLevel": 5,
             "levelCap": 100,
             "useManualTable": false,
-            "baseCost": 42.0,
-            "costGrowth": 1.399999976158142,
-            "effectBase": 1.2000000476837159,
-            "effectGrowth": 1.2000000476837159,
+            "baseCost": 42,
+            "costGrowth": 1.4,
+            "effectBase": 1.2,
+            "effectGrowth": 1.2,
             "manualLevels": []
         },
         {
@@ -125,10 +125,10 @@
             "unlockLevel": 10,
             "levelCap": 100,
             "useManualTable": false,
-            "baseCost": 1185.0,
-            "costGrowth": 1.399999976158142,
-            "effectBase": 0.0035000001080334188,
-            "effectGrowth": 0.0,
+            "baseCost": 1185,
+            "costGrowth": 1.4,
+            "effectBase": 0.0035,
+            "effectGrowth": 0,
             "manualLevels": []
         },
         {
@@ -138,10 +138,10 @@
             "unlockLevel": 2,
             "levelCap": 100,
             "useManualTable": false,
-            "baseCost": 5.0,
-            "costGrowth": 1.399999976158142,
-            "effectBase": 5.0,
-            "effectGrowth": 2.0,
+            "baseCost": 5,
+            "costGrowth": 1.4,
+            "effectBase": 5,
+            "effectGrowth": 2,
             "manualLevels": []
         },
         {
@@ -151,10 +151,10 @@
             "unlockLevel": 5,
             "levelCap": 100,
             "useManualTable": false,
-            "baseCost": 42.0,
-            "costGrowth": 1.399999976158142,
-            "effectBase": 1.2000000476837159,
-            "effectGrowth": 1.2000000476837159,
+            "baseCost": 42,
+            "costGrowth": 1.4,
+            "effectBase": 1.2,
+            "effectGrowth": 1.2,
             "manualLevels": []
         },
         {
@@ -164,10 +164,10 @@
             "unlockLevel": 10,
             "levelCap": 100,
             "useManualTable": false,
-            "baseCost": 1185.0,
-            "costGrowth": 1.399999976158142,
-            "effectBase": 0.0035000001080334188,
-            "effectGrowth": 0.0,
+            "baseCost": 1185,
+            "costGrowth": 1.4,
+            "effectBase": 0.0035,
+            "effectGrowth": 0,
             "manualLevels": []
         }
     ],
@@ -179,26 +179,26 @@
                 {
                     "rarity": 0,
                     "price": 40,
-                    "hungerRestore": 0.4000000059604645,
+                    "hungerRestore": 0.4,
                     "effect": 1,
-                    "effectValue": 0.15000000596046449,
-                    "effectDurationMinutes": 15.0
+                    "effectValue": 0.15,
+                    "effectDurationMinutes": 15
                 },
                 {
                     "rarity": 1,
                     "price": 90,
-                    "hungerRestore": 0.4000000059604645,
+                    "hungerRestore": 0.4,
                     "effect": 1,
-                    "effectValue": 0.3499999940395355,
-                    "effectDurationMinutes": 15.0
+                    "effectValue": 0.35,
+                    "effectDurationMinutes": 15
                 },
                 {
                     "rarity": 2,
                     "price": 200,
-                    "hungerRestore": 0.4000000059604645,
+                    "hungerRestore": 0.4,
                     "effect": 1,
-                    "effectValue": 0.800000011920929,
-                    "effectDurationMinutes": 15.0
+                    "effectValue": 0.8,
+                    "effectDurationMinutes": 15
                 }
             ]
         },
@@ -209,26 +209,26 @@
                 {
                     "rarity": 0,
                     "price": 25,
-                    "hungerRestore": 0.15000000596046449,
+                    "hungerRestore": 0.15,
                     "effect": 2,
-                    "effectValue": 50.0,
-                    "effectDurationMinutes": 0.0
+                    "effectValue": 50,
+                    "effectDurationMinutes": 0
                 },
                 {
                     "rarity": 1,
                     "price": 60,
-                    "hungerRestore": 0.15000000596046449,
+                    "hungerRestore": 0.15,
                     "effect": 2,
-                    "effectValue": 150.0,
-                    "effectDurationMinutes": 0.0
+                    "effectValue": 150,
+                    "effectDurationMinutes": 0
                 },
                 {
                     "rarity": 2,
                     "price": 140,
-                    "hungerRestore": 0.15000000596046449,
+                    "hungerRestore": 0.15,
                     "effect": 2,
-                    "effectValue": 300.0,
-                    "effectDurationMinutes": 0.0
+                    "effectValue": 300,
+                    "effectDurationMinutes": 0
                 }
             ]
         },
@@ -239,26 +239,26 @@
                 {
                     "rarity": 0,
                     "price": 30,
-                    "hungerRestore": 0.30000001192092898,
+                    "hungerRestore": 0.3,
                     "effect": 3,
-                    "effectValue": 5.0,
-                    "effectDurationMinutes": 0.0
+                    "effectValue": 5,
+                    "effectDurationMinutes": 0
                 },
                 {
                     "rarity": 1,
                     "price": 70,
-                    "hungerRestore": 0.30000001192092898,
+                    "hungerRestore": 0.3,
                     "effect": 3,
-                    "effectValue": 15.0,
-                    "effectDurationMinutes": 0.0
+                    "effectValue": 15,
+                    "effectDurationMinutes": 0
                 },
                 {
                     "rarity": 2,
                     "price": 150,
-                    "hungerRestore": 0.30000001192092898,
+                    "hungerRestore": 0.3,
                     "effect": 3,
-                    "effectValue": 30.0,
-                    "effectDurationMinutes": 0.0
+                    "effectValue": 30,
+                    "effectDurationMinutes": 0
                 }
             ]
         },
@@ -269,26 +269,26 @@
                 {
                     "rarity": 0,
                     "price": 35,
-                    "hungerRestore": 0.3499999940395355,
+                    "hungerRestore": 0.35,
                     "effect": 4,
-                    "effectValue": 0.05000000074505806,
-                    "effectDurationMinutes": 0.0
+                    "effectValue": 0.05,
+                    "effectDurationMinutes": 0
                 },
                 {
                     "rarity": 1,
                     "price": 80,
-                    "hungerRestore": 0.3499999940395355,
+                    "hungerRestore": 0.35,
                     "effect": 4,
-                    "effectValue": 0.10000000149011612,
-                    "effectDurationMinutes": 0.0
+                    "effectValue": 0.1,
+                    "effectDurationMinutes": 0
                 },
                 {
                     "rarity": 2,
                     "price": 180,
-                    "hungerRestore": 0.3499999940395355,
+                    "hungerRestore": 0.35,
                     "effect": 4,
-                    "effectValue": 0.20000000298023225,
-                    "effectDurationMinutes": 0.0
+                    "effectValue": 0.2,
+                    "effectDurationMinutes": 0
                 }
             ]
         },
@@ -299,26 +299,26 @@
                 {
                     "rarity": 0,
                     "price": 30,
-                    "hungerRestore": 0.30000001192092898,
+                    "hungerRestore": 0.3,
                     "effect": 5,
-                    "effectValue": 0.029999999329447748,
-                    "effectDurationMinutes": 0.0
+                    "effectValue": 0.03,
+                    "effectDurationMinutes": 0
                 },
                 {
                     "rarity": 1,
                     "price": 70,
-                    "hungerRestore": 0.30000001192092898,
+                    "hungerRestore": 0.3,
                     "effect": 5,
-                    "effectValue": 0.07000000029802323,
-                    "effectDurationMinutes": 0.0
+                    "effectValue": 0.07,
+                    "effectDurationMinutes": 0
                 },
                 {
                     "rarity": 2,
                     "price": 160,
-                    "hungerRestore": 0.30000001192092898,
+                    "hungerRestore": 0.3,
                     "effect": 5,
-                    "effectValue": 0.15000000596046449,
-                    "effectDurationMinutes": 0.0
+                    "effectValue": 0.15,
+                    "effectDurationMinutes": 0
                 }
             ]
         },
@@ -329,26 +329,26 @@
                 {
                     "rarity": 0,
                     "price": 45,
-                    "hungerRestore": 0.3499999940395355,
+                    "hungerRestore": 0.35,
                     "effect": 6,
-                    "effectValue": 0.019999999552965165,
-                    "effectDurationMinutes": 15.0
+                    "effectValue": 0.02,
+                    "effectDurationMinutes": 15
                 },
                 {
                     "rarity": 1,
                     "price": 100,
-                    "hungerRestore": 0.3499999940395355,
+                    "hungerRestore": 0.35,
                     "effect": 6,
-                    "effectValue": 0.05000000074505806,
-                    "effectDurationMinutes": 15.0
+                    "effectValue": 0.05,
+                    "effectDurationMinutes": 15
                 },
                 {
                     "rarity": 2,
                     "price": 220,
-                    "hungerRestore": 0.3499999940395355,
+                    "hungerRestore": 0.35,
                     "effect": 6,
-                    "effectValue": 0.10000000149011612,
-                    "effectDurationMinutes": 15.0
+                    "effectValue": 0.1,
+                    "effectDurationMinutes": 15
                 }
             ]
         },
@@ -359,18 +359,18 @@
                 {
                     "rarity": 1,
                     "price": 120,
-                    "hungerRestore": 0.4000000059604645,
+                    "hungerRestore": 0.4,
                     "effect": 7,
-                    "effectValue": 2.0,
-                    "effectDurationMinutes": 0.0
+                    "effectValue": 2,
+                    "effectDurationMinutes": 0
                 },
                 {
                     "rarity": 2,
                     "price": 280,
-                    "hungerRestore": 0.4000000059604645,
+                    "hungerRestore": 0.4,
                     "effect": 7,
-                    "effectValue": 3.0,
-                    "effectDurationMinutes": 0.0
+                    "effectValue": 3,
+                    "effectDurationMinutes": 0
                 }
             ]
         },
@@ -381,18 +381,18 @@
                 {
                     "rarity": 1,
                     "price": 110,
-                    "hungerRestore": 0.44999998807907107,
+                    "hungerRestore": 0.45,
                     "effect": 8,
-                    "effectValue": 0.11999999731779099,
-                    "effectDurationMinutes": 15.0
+                    "effectValue": 0.12,
+                    "effectDurationMinutes": 15
                 },
                 {
                     "rarity": 2,
                     "price": 250,
-                    "hungerRestore": 0.44999998807907107,
+                    "hungerRestore": 0.45,
                     "effect": 8,
                     "effectValue": 0.25,
-                    "effectDurationMinutes": 15.0
+                    "effectDurationMinutes": 15
                 }
             ]
         },
@@ -405,8 +405,8 @@
                     "price": 350,
                     "hungerRestore": 0.5,
                     "effect": 9,
-                    "effectValue": 0.20000000298023225,
-                    "effectDurationMinutes": 0.0
+                    "effectValue": 0.2,
+                    "effectDurationMinutes": 0
                 }
             ]
         },
@@ -417,10 +417,10 @@
                 {
                     "rarity": 2,
                     "price": 300,
-                    "hungerRestore": 0.0,
+                    "hungerRestore": 0,
                     "effect": 10,
                     "effectValue": 0.5,
-                    "effectDurationMinutes": 240.0
+                    "effectDurationMinutes": 240
                 }
             ]
         }
@@ -432,9 +432,9 @@
             "order": 1,
             "baseRarity": 0,
             "effectKind": 1,
-            "valueComum": 0.15000000596046449,
-            "valueEpico": 0.3499999940395355,
-            "valueLendario": 0.800000011920929
+            "valueComum": 0.15,
+            "valueEpico": 0.35,
+            "valueLendario": 0.8
         },
         {
             "key": "Controle Retrô",
@@ -442,9 +442,9 @@
             "order": 2,
             "baseRarity": 0,
             "effectKind": 2,
-            "valueComum": 0.10000000149011612,
+            "valueComum": 0.1,
             "valueEpico": 0.25,
-            "valueLendario": 0.6000000238418579
+            "valueLendario": 0.6
         },
         {
             "key": "Martelo",
@@ -452,8 +452,8 @@
             "order": 3,
             "baseRarity": 0,
             "effectKind": 4,
-            "valueComum": 0.15000000596046449,
-            "valueEpico": 0.30000001192092898,
+            "valueComum": 0.15,
+            "valueEpico": 0.3,
             "valueLendario": 0.5
         },
         {
@@ -462,7 +462,7 @@
             "order": 4,
             "baseRarity": 0,
             "effectKind": 6,
-            "valueComum": 0.10000000149011612,
+            "valueComum": 0.1,
             "valueEpico": 0.25,
             "valueLendario": 0.5
         },
@@ -472,7 +472,7 @@
             "order": 5,
             "baseRarity": 1,
             "effectKind": 7,
-            "valueComum": 0.0,
+            "valueComum": 0,
             "valueEpico": 0.25,
             "valueLendario": 0.5
         },
@@ -482,9 +482,9 @@
             "order": 6,
             "baseRarity": 1,
             "effectKind": 10,
-            "valueComum": 0.0,
-            "valueEpico": 0.15000000596046449,
-            "valueLendario": 0.30000001192092898
+            "valueComum": 0,
+            "valueEpico": 0.15,
+            "valueLendario": 0.3
         },
         {
             "key": "Rato Chef",
@@ -492,7 +492,7 @@
             "order": 7,
             "baseRarity": 1,
             "effectKind": 8,
-            "valueComum": 0.0,
+            "valueComum": 0,
             "valueEpico": 0.25,
             "valueLendario": 0.5
         },
@@ -502,8 +502,8 @@
             "order": 8,
             "baseRarity": 2,
             "effectKind": 5,
-            "valueComum": 0.0,
-            "valueEpico": 0.0,
+            "valueComum": 0,
+            "valueEpico": 0,
             "valueLendario": 0.25
         },
         {
@@ -512,9 +512,9 @@
             "order": 9,
             "baseRarity": 2,
             "effectKind": 3,
-            "valueComum": 0.0,
-            "valueEpico": 0.0,
-            "valueLendario": 1.0
+            "valueComum": 0,
+            "valueEpico": 0,
+            "valueLendario": 1
         },
         {
             "key": "Bolo de Morango",
@@ -522,23 +522,23 @@
             "order": 10,
             "baseRarity": 2,
             "effectKind": 9,
-            "valueComum": 0.0,
-            "valueEpico": 0.0,
-            "valueLendario": 5.0
+            "valueComum": 0,
+            "valueEpico": 0,
+            "valueLendario": 5
         }
     ],
     "packs": {
-        "comumPrice": 2000.0,
-        "goldenPrice": 10000.0,
+        "comumPrice": 2000,
+        "goldenPrice": 10000,
         "comumChances": [
-            60.0,
-            30.0,
-            10.0
+            60,
+            30,
+            10
         ],
         "goldenChances": [
-            30.0,
-            40.0,
-            30.0
+            30,
+            40,
+            30
         ],
         "legendaryDuplicateClicks": 300
     },
